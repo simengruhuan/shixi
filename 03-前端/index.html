@@ -181,7 +181,7 @@
 
 <script>
     // 连接后端websocket服务，端口9000
-    let ws = new WebSocket("ws://172.21.30.140:9000");
+    let ws = new WebSocket("ws://172.21.184.128:9000");
     const msgBox = document.getElementById("msgBox");
     const onlineCountDom = document.getElementById("onlineCount");
     const STORAGE_KEY = "chat_local_history";
@@ -228,8 +228,8 @@
     // 连接建立成功
     ws.onopen = () => {
         appendSystem("连接成功，可以开始聊天");
-        // 连上后主动向服务端要一次历史消息（服务端收到 reg_history 才下发）
-        ws.send(JSON.stringify({type: "reg_history"}));
+        // 连上后主动向服务端要一次历史消息（服务端收到 req_history 才下发）
+        ws.send(JSON.stringify({type: "req_history"}));
     };
 
     ws.onerror = () => {
@@ -242,7 +242,7 @@
             const res = JSON.parse(event.data);
             const myName = document.getElementById("usernameInput").value.trim();
             // 后端下发历史消息，优先用后端历史，清空本地旧脏数据
-            if (res.type === "reg_history") {
+            if (res.type === "req_history") {
                 // 收到后端历史，清空页面原有dom和本地缓存，以服务器为准
                 msgBox.innerHTML = "";
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(res.data));
