@@ -1,7 +1,9 @@
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 .screenshots/
 .vscode/
 .idea/
 .env
+.github/
